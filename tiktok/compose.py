@@ -4,8 +4,8 @@ The caption sits in its own 420 px band above the game, so it never covers anyth
 
   python3 compose.py OUT.mp4 --caption "text" [--style meme|space] [--mute] CLIP[:start:end] [CLIP[:start:end] ...]
 
-  --style meme   white band, black bold text (the classic meme layout, default)
-  --style space  dark navy band, white text (matches the game)
+  --style meme   white band, black bold text (the classic meme layout)
+  --style space  dark navy band, white text (matches the game; default, Jordan's pick)
   --mute         drop the game audio, for posts that get a TikTok sound added before publishing
 Clips longer than the cut are trimmed; several clips are joined in order.
 """
@@ -44,7 +44,7 @@ def band_png(text, style, path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out"); ap.add_argument("clips", nargs="+")
-    ap.add_argument("--caption", required=True); ap.add_argument("--style", default="meme", choices=STYLES)
+    ap.add_argument("--caption", required=True); ap.add_argument("--style", default="space", choices=STYLES)
     ap.add_argument("--mute", action="store_true")
     a = ap.parse_args()
     tmp = tempfile.mkdtemp()
